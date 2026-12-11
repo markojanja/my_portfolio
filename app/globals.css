@@ -1,26 +1,227 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
+/*
+ * Tokens that point at runtime CSS variables (they change with the theme).
+ * `inline` makes utilities use the var() value directly, so `bg-primary`
+ * follows whatever `--primary` is on the current element.
+ */
 @theme inline {
+  /* shadcn semantic colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Teal extras: the dark API panel and its JSON syntax colors.
+     Usage: bg-panel, border-panel-border, text-syntax-key, ... */
+  --color-panel: var(--panel);
+  --color-panel-foreground: var(--panel-foreground);
+  --color-panel-muted: var(--panel-muted);
+  --color-panel-border: var(--panel-border);
+  --color-panel-gutter: var(--panel-gutter);
+  --color-syntax-key: var(--syntax-key);
+  --color-syntax-string: var(--syntax-string);
+  --color-syntax-number: var(--syntax-number);
+  --color-syntax-boolean: var(--syntax-boolean);
+
+  /* Fonts come from next/font variables set in app/layout.tsx */
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius scale. --radius is 8px, so shadcn's rounded-lg (inputs, buttons)
+     matches the mockup's small radius, and rounded-3xl (~18px) is used for
+     big surfaces like the API panel and screenshots. */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+ * Static design tokens (same in light and dark).
+ * Each --text-* step bundles size, line-height, tracking and weight,
+ * so `text-display` alone styles the hero heading.
+ */
+@theme {
+  /* h1, hero */
+  --text-display: clamp(2.6rem, 5.6vw, 4.6rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 750;
+
+  /* h2, section headings */
+  --text-title: clamp(2rem, 3.6vw, 2.9rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.03em;
+  --text-title--font-weight: 720;
+
+  /* h3, project names */
+  --text-subtitle: 1.75rem;
+  --text-subtitle--line-height: 1.2;
+  --text-subtitle--letter-spacing: -0.02em;
+  --text-subtitle--font-weight: 700;
+
+  /* intro paragraph under the hero heading */
+  --text-lede: 1.15rem;
+  --text-lede--line-height: 1.6;
+
+  /* soft, tinted drop shadow under the API panel */
+  --shadow-panel: 0 30px 60px -30px rgb(6 40 42 / 0.55);
+}
+
+/* Page container: 1160px max, 24px gutter each side on small screens. */
+@utility page-container {
+  width: min(72.5rem, 100% - 3rem);
+  margin-inline: auto;
+}
+
+/* ---------- Light theme ---------- */
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+
+  --background: #eef4f3;
+  --foreground: #0d2326;
+  --card: #ffffff;
+  --card-foreground: #0d2326;
+  --popover: #ffffff;
+  --popover-foreground: #0d2326;
+  --primary: #0b7377;
+  --primary-foreground: #eef4f3;
+  --secondary: #d2ebe8;
+  --secondary-foreground: #0d2326;
+  --muted: #d2ebe8;
+  --muted-foreground: #4a6366;
+  --accent: #d2ebe8;
+  --accent-foreground: #0d2326;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #cbdcda;
+  --input: #cbdcda;
+  --ring: #0b7377;
+
+  /* teal ramp for dashboard charts later */
+  --chart-1: #0b7377;
+  --chart-2: #3ccfcb;
+  --chart-3: #62d8d0;
+  --chart-4: #7a9c9e;
+  --chart-5: #f5c46a;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0d2326;
+  --sidebar-primary: #0b7377;
+  --sidebar-primary-foreground: #eef4f3;
+  --sidebar-accent: #d2ebe8;
+  --sidebar-accent-foreground: #0d2326;
+  --sidebar-border: #cbdcda;
+  --sidebar-ring: #0b7377;
+
+  /* API panel: dark in both themes */
+  --panel: #0d2326;
+  --panel-foreground: #dcedeb;
+  --panel-muted: #7a9c9e;
+  --panel-border: #1e3d40;
+  --panel-gutter: #3e6265;
+  --syntax-key: #62d8d0;
+  --syntax-string: #f0f6f5;
+  --syntax-number: #f5c46a;
+  --syntax-boolean: #ff9f8a;
+}
+
+/* ---------- Dark theme ---------- */
+.dark {
+  color-scheme: dark;
+
+  --background: #061517;
+  --foreground: #e2f0ef;
+  --card: #0b2023;
+  --card-foreground: #e2f0ef;
+  --popover: #0b2023;
+  --popover-foreground: #e2f0ef;
+  --primary: #3ccfcb;
+  --primary-foreground: #061517;
+  --secondary: #0f3336;
+  --secondary-foreground: #e2f0ef;
+  --muted: #0f3336;
+  --muted-foreground: #8eadac;
+  --accent: #0f3336;
+  --accent-foreground: #e2f0ef;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #1a3739;
+  --input: #1a3739;
+  --ring: #3ccfcb;
+
+  --sidebar: #0b2023;
+  --sidebar-foreground: #e2f0ef;
+  --sidebar-primary: #3ccfcb;
+  --sidebar-primary-foreground: #061517;
+  --sidebar-accent: #0f3336;
+  --sidebar-accent-foreground: #e2f0ef;
+  --sidebar-border: #1a3739;
+  --sidebar-ring: #3ccfcb;
+
+  --panel: #0b2427;
+  --panel-border: #1f4447;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  /* Plain links and buttons get the mockup's teal focus ring.
+     shadcn components override this with their own ring utilities. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
