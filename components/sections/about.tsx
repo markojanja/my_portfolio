@@ -13,16 +13,10 @@ export function About() {
         </h2>
         <div className="max-w-[58ch] space-y-4.5 text-pretty">
           <p>
-            My main project is BTCalculator, a task board for a customer support
-            team. It has Kanban tickets, rich-text notes, live notifications and
-            trading calculators, with separate access for admins, managers and
-            support staff. I&apos;ve been building it since January 2025.
-          </p>
-          <p>
-            Most of my apps share the same structure: a PostgreSQL schema, an
-            Express API with session or JWT auth and role checks, and a React
-            frontend. I validate input on the server with zod or
-            express-validator, and I test every endpoint in Postman.
+            Most of my apps grow the same way. I start with the database schema,
+            add an Express API with session or JWT auth and role checks, and
+            finish with a React frontend. I validate input on the server with
+            zod or express-validator, and I test every endpoint in Postman.
           </p>
           <p>
             I want to join a team that ships a real product and reviews each

@@ -14,10 +14,9 @@ export function Hero() {
           I build web apps from the database up.
         </h1>
         <p className="mb-8 max-w-[46ch] text-lede text-pretty text-muted-foreground">
-          I&apos;m Marko, a full-stack developer in Belgrade. I build the whole
-          app: the PostgreSQL schema, the Express API with auth and roles, and
-          the React frontend. My latest is a task board with live notifications
-          that I built for a customer support team.
+          I&apos;m Marko, a full-stack developer in Belgrade. I work on every
+          layer of an app: I design the PostgreSQL schema, write the Node API
+          with logins and user roles, and build the React frontend on top of it.
         </p>
         <div className="flex flex-wrap gap-3">
           <a
