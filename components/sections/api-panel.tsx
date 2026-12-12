@@ -1,4 +1,23 @@
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  ENDPOINTS,
+  formatSize,
+  getApiResponses,
+  toLines,
+  type Token,
+} from "@/lib/api-panel";
+
+const TOKEN_CLASS: Record<Token["kind"], string> = {
+  key: "text-syntax-key",
+  string: "text-syntax-string",
+  number: "text-syntax-number",
+  boolean: "text-syntax-boolean",
+  punct: "text-panel-muted",
+};
+
 export function ApiPanel() {
+  const responses = getApiResponses();
+
   return (
     <div>
       <div
@@ -6,123 +25,66 @@ export function ApiPanel() {
         aria-label="Example API request about Marko"
         className="overflow-hidden rounded-3xl border border-panel-border bg-panel font-mono text-sm text-panel-foreground shadow-panel"
       >
-        {/* Endpoint tabs. The selected look comes from aria-selected,
-            so switching tabs later only means changing that attribute. */}
-        <div
-          role="tablist"
-          aria-label="Endpoints"
-          className="flex gap-1 border-b border-panel-border px-2.5 pt-2.5"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected="true"
-            className="relative rounded-t-lg px-3.5 py-2 text-panel-muted transition-colors hover:text-panel-foreground aria-selected:bg-white/5 aria-selected:text-panel-foreground aria-selected:after:absolute aria-selected:after:inset-x-2.5 aria-selected:after:-bottom-px aria-selected:after:h-0.5 aria-selected:after:bg-syntax-key"
+        <Tabs defaultValue="/me" className="gap-0">
+          <TabsList
+            variant="line"
+            aria-label="Endpoints"
+            className="w-full justify-start border-b border-panel-border px-2.5 pt-2.5 pb-0 group-data-horizontal/tabs:h-auto"
           >
-            /me
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            className="relative rounded-t-lg px-3.5 py-2 text-panel-muted transition-colors hover:text-panel-foreground aria-selected:bg-white/5 aria-selected:text-panel-foreground aria-selected:after:absolute aria-selected:after:inset-x-2.5 aria-selected:after:-bottom-px aria-selected:after:h-0.5 aria-selected:after:bg-syntax-key"
-          >
-            /projects
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            className="relative rounded-t-lg px-3.5 py-2 text-panel-muted transition-colors hover:text-panel-foreground aria-selected:bg-white/5 aria-selected:text-panel-foreground aria-selected:after:absolute aria-selected:after:inset-x-2.5 aria-selected:after:-bottom-px aria-selected:after:h-0.5 aria-selected:after:bg-syntax-key"
-          >
-            /stack
-          </button>
-        </div>
+            {ENDPOINTS.map((endpoint) => (
+              <TabsTrigger
+                key={endpoint}
+                value={endpoint}
+                className="h-auto flex-none rounded-t-lg rounded-b-none px-3.5 py-2 font-normal text-panel-muted hover:text-panel-foreground data-active:text-panel-foreground dark:text-panel-muted dark:hover:text-panel-foreground dark:data-active:text-panel-foreground group-data-[variant=line]/tabs-list:data-active:bg-white/5 dark:group-data-[variant=line]/tabs-list:data-active:bg-white/5 after:bg-syntax-key group-data-horizontal/tabs:after:inset-x-2.5 group-data-horizontal/tabs:after:-bottom-px"
+              >
+                {endpoint}
+              </TabsTrigger>
+            ))}
+          </TabsList>
 
-        {/* Request bar */}
-        <div className="flex items-center gap-2.5 p-3.5">
-          <span className="rounded-md bg-syntax-key px-2 py-1 text-xs font-medium text-panel">
-            GET
-          </span>
-          <div className="min-w-0 flex-1 overflow-hidden rounded-lg border border-panel-border bg-white/5 px-3 py-2.25 whitespace-nowrap">
-            <span className="text-panel-muted">localhost:3000</span>
-            <span>/api/me</span>
-          </div>
-          <button
-            type="button"
-            className="rounded-lg bg-panel-foreground px-4 py-2.25 font-medium text-panel transition-transform active:scale-95"
-          >
-            Send
-          </button>
-        </div>
+          {ENDPOINTS.map((endpoint) => (
+            <TabsContent
+              key={endpoint}
+              value={endpoint}
+              className="outline-none"
+            >
+              {/* Request bar */}
+              <div className="flex items-center gap-2.5 p-3.5">
+                <span className="rounded-md bg-syntax-key px-2 py-1 text-xs font-medium text-panel">
+                  GET
+                </span>
+                <div className="min-w-0 flex-1 overflow-hidden rounded-lg border border-panel-border bg-white/5 px-3 py-2.25 whitespace-nowrap">
+                  <span className="text-panel-muted">localhost:3000</span>
+                  <span>/api{endpoint}</span>
+                </div>
+              </div>
 
-        {/* Response meta */}
-        <div
-          aria-live="polite"
-          className="flex min-h-9.75 gap-4.5 border-y border-panel-border px-3.5 py-2.5 text-[0.8rem] text-panel-muted"
-        >
-          <span className="text-syntax-key">200 OK</span>
-          <span>142 ms</span>
-          <span>1.2 KB</span>
-        </div>
+              {/* Response meta */}
+              <div className="flex min-h-9.75 gap-4.5 border-y border-panel-border px-3.5 py-2.5 text-[0.8rem] text-panel-muted">
+                <span className="text-syntax-key">200 OK</span>
+                <span>{formatSize(responses[endpoint])}</span>
+              </div>
 
-        {/* Response body: static /me response for now */}
-        <div className="code-lines h-75 overflow-auto py-4 lg:h-70">
-          <span className="text-panel-muted">{"{"}</span>
-          <span>
-            <span className="text-syntax-key">{'"name"'}</span>
-            <span className="text-panel-muted">: </span>
-            <span className="text-syntax-string">{'"Marko Janjic"'}</span>
-            <span className="text-panel-muted">,</span>
-          </span>
-          <span>
-            <span className="text-syntax-key">{'"role"'}</span>
-            <span className="text-panel-muted">: </span>
-            <span className="text-syntax-string">
-              {'"Full-stack developer"'}
-            </span>
-            <span className="text-panel-muted">,</span>
-          </span>
-          <span>
-            <span className="text-syntax-key">{'"location"'}</span>
-            <span className="text-panel-muted">: </span>
-            <span className="text-syntax-string">{'"Belgrade, Serbia"'}</span>
-            <span className="text-panel-muted">,</span>
-          </span>
-          <span>
-            <span className="text-syntax-key">{'"public_repos"'}</span>
-            <span className="text-panel-muted">: </span>
-            <span className="text-syntax-number">29</span>
-            <span className="text-panel-muted">,</span>
-          </span>
-          <span>
-            <span className="text-syntax-key">{'"open_to_work"'}</span>
-            <span className="text-panel-muted">: </span>
-            <span className="text-syntax-boolean">true</span>
-            <span className="text-panel-muted">,</span>
-          </span>
-          <span>
-            <span className="text-syntax-key">{'"looking_for"'}</span>
-            <span className="text-panel-muted">: [</span>
-            <span className="text-syntax-string">{'"full-stack role"'}</span>
-            <span className="text-panel-muted">, </span>
-            <span className="text-syntax-string">{'"remote or Belgrade"'}</span>
-            <span className="text-panel-muted">],</span>
-          </span>
-          <span>
-            <span className="text-syntax-key">{'"github"'}</span>
-            <span className="text-panel-muted">: </span>
-            <span className="text-syntax-string">
-              {'"github.com/markojanja"'}
-            </span>
-          </span>
-          <span className="text-panel-muted">{"}"}</span>
-        </div>
+              {/* Response body */}
+              <div className="code-lines h-75 overflow-auto py-4 lg:h-70">
+                {toLines(responses[endpoint]).map((line, i) => (
+                  <span key={i}>
+                    {line.map((token, j) => (
+                      <span key={j} className={TOKEN_CLASS[token.kind]}>
+                        {token.text}
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </div>
+            </TabsContent>
+          ))}
+        </Tabs>
       </div>
 
       <p className="mt-3 text-sm text-pretty text-muted-foreground">
-        Pick an endpoint and press Send. Same idea as the Postman collections I
-        write for my APIs.
+        Switch endpoints to see each response. Same idea as the Postman
+        collections I write for my APIs.
       </p>
     </div>
   );

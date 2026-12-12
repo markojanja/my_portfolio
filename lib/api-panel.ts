@@ -1,0 +1,74 @@
+import { projects } from "@/lib/projects";
+import { SKILLS, SKILL_CATEGORIES } from "@/lib/skills";
+
+export const ENDPOINTS = ["/me", "/projects", "/stack"] as const;
+export type Endpoint = (typeof ENDPOINTS)[number];
+
+export function getApiResponses(): Record<Endpoint, unknown> {
+  return {
+    "/me": {
+      name: "Marko Janjic",
+      role: "Full-stack developer",
+      location: "Belgrade, Serbia",
+      public_repos: 29,
+      open_to_work: true,
+      looking_for: ["full-stack role", "remote or Belgrade"],
+      github: "github.com/markojanja",
+    },
+    "/projects": projects.map((project) => {
+      const start = project.startedAt.getUTCFullYear();
+      const end = project.endedAt ? project.endedAt.getUTCFullYear() : "now";
+      return {
+        name: project.name,
+        stack: project.skills.map((skill) => SKILLS[skill].name),
+        years: start === end ? `${start}` : `${start}–${end}`,
+        live: project.liveUrl,
+      };
+    }),
+    "/stack": Object.fromEntries(
+      SKILL_CATEGORIES.map((category) => [
+        category,
+        Object.values(SKILLS)
+          .filter((skill) => skill.category === category)
+          .map((skill) => skill.name),
+      ]),
+    ),
+  };
+}
+
+export type Token = {
+  text: string;
+  kind: "key" | "string" | "number" | "boolean" | "punct";
+};
+
+// One line of pretty-printed JSON: indent, optional "key": , value, optional comma
+const LINE = /^(\s*)(?:("(?:[^"\\]|\\.)*"): )?(.*?)(,?)$/;
+
+function kindOf(value: string): Token["kind"] {
+  if (value.startsWith('"')) return "string";
+  if (value === "true" || value === "false" || value === "null")
+    return "boolean";
+  if (/^-?\d/.test(value)) return "number";
+  return "punct"; // { } [ ] and friends
+}
+
+export function toLines(value: unknown): Token[][] {
+  return JSON.stringify(value, null, 2)
+    .split("\n")
+    .map((line) => {
+      const [, indent = "", key, rest = "", comma = ""] = LINE.exec(line) ?? [];
+      const tokens: Token[] = [{ text: indent, kind: "punct" }];
+      if (key)
+        tokens.push({ text: key, kind: "key" }, { text: ": ", kind: "punct" });
+      tokens.push(
+        { text: rest, kind: kindOf(rest) },
+        { text: comma, kind: "punct" },
+      );
+      return tokens.filter((token) => token.text);
+    });
+}
+
+export function formatSize(value: unknown): string {
+  const bytes = new TextEncoder().encode(JSON.stringify(value)).length;
+  return bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`;
+}
