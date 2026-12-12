@@ -19,13 +19,24 @@ export function Contact() {
           Let&apos;s talk
         </h2>
         <p className="mb-6 max-w-[54ch] text-pretty text-muted-foreground">
-          Send me a message, or email{" "}
+          Use the form, email{" "}
           {/* TODO: real email address */}
           <a
             href="mailto:hello@example.com"
             className="rounded-sm font-semibold text-primary underline underline-offset-4 hover:decoration-2"
           >
             hello@example.com
+          </a>
+          , or message me on{" "}
+          {/* TODO: real LinkedIn profile URL */}
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-sm font-semibold text-primary underline underline-offset-4 hover:decoration-2"
+          >
+            LinkedIn
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           . I reply within two days.
         </p>
