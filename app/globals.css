@@ -110,6 +110,30 @@
   margin-inline: auto;
 }
 
+/* Numbered code lines, used by the API panel's response body.
+   Each direct child is one line; the number comes from a CSS counter,
+   so it isn't in the DOM and doesn't get copied with the text. */
+@utility code-lines {
+  counter-reset: line;
+
+  & > * {
+    display: block;
+    padding-right: 1rem;
+    white-space: pre;
+  }
+
+  & > *::before {
+    counter-increment: line;
+    content: counter(line);
+    display: inline-block;
+    width: 3.2em;
+    padding-right: 1em;
+    text-align: right;
+    color: var(--panel-gutter);
+    user-select: none;
+  }
+}
+
 /* ---------- Light theme ---------- */
 :root {
   color-scheme: light;
