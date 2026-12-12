@@ -1,3 +1,6 @@
+import { SKILLS } from "@/lib/skills";
+import { SkillIcon } from "@/components/icons/skill-icon";
+
 export default function Home() {
   return (
     <div className="page-container py-16">
@@ -5,6 +8,7 @@ export default function Home() {
       <div className="mt-8 rounded-3xl bg-panel p-6 font-mono text-panel-foreground shadow-panel">
         <span className="text-syntax-key">"name"</span>:{" "}
         <span className="text-syntax-string">"Marko"</span>
+        <SkillIcon icon={SKILLS.react.icon} className="size-6 text-primary" />
       </div>
     </div>
   );
