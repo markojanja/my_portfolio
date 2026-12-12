@@ -1,6 +1,7 @@
 "use server";
 import { messageSchema } from "@/lib/validation/contact";
 import { z } from "zod";
+import { prisma } from "@/lib/prisma";
 
 export type ContactState =
   | {
@@ -35,10 +36,11 @@ export async function sendMessage(
     return { errors: z.flattenError(res.error).fieldErrors, values };
 
   try {
-    console.log(res.data);
+    const { name, email, message } = res.data;
+    await prisma.message.create({ data: { name, email, body: message } });
     return { success: true };
   } catch (error) {
-    console.log("sendError: could not save the messaege", error);
+    console.error("sendError: could not save the message", error);
     return {
       formError:
         "Your message didn't send. Try again in a few minutes, or email me instead.",
