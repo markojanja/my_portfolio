@@ -2,28 +2,15 @@ import { Download } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "./theme-toggle";
-
-const LINKS = [
-  {
-    href: "/#projects",
-    label: "Projects",
-  },
-  {
-    href: "/#about",
-    label: "About",
-  },
-  {
-    href: "/#contact",
-    label: "Contact",
-  },
-];
+import { LINKS } from "@/lib/nav";
+import { MobileNav } from "./mobile-nav";
 
 export function SiteHeader() {
   return (
-    <header className="page-container">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
       <nav
         aria-label="Main"
-        className="flex items-center justify-between py-5.5"
+        className="page-container flex items-center justify-between py-5.5"
       >
         <Link
           href="/"
@@ -57,6 +44,9 @@ export function SiteHeader() {
           </li>
           <li>
             <ThemeToggle />
+          </li>
+          <li className="md:hidden">
+            <MobileNav />
           </li>
         </ul>
       </nav>

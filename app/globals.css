@@ -229,6 +229,9 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
+    /* The header is sticky (about 88px tall), so anchor jumps like #projects
+       stop below it instead of hiding the section heading underneath. */
+    scroll-padding-top: 5.5rem;
   }
   body {
     @apply bg-background text-foreground;
