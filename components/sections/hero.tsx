@@ -1,4 +1,5 @@
 import { Download } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { ApiPanel } from "./api-panel";
 
 export function Hero() {
@@ -19,16 +20,13 @@ export function Hero() {
           with logins and user roles, and build the React frontend on top of it.
         </p>
         <div className="flex flex-wrap gap-3">
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5.5 py-3.25 font-semibold text-primary-foreground transition-[filter] hover:brightness-110"
-          >
+          <a href="#projects" className={buttonVariants({ size: "pill" })}>
             See my projects
           </a>
           <a
             href="/Marko-Janjic-CV.pdf"
             download
-            className="inline-flex items-center gap-2 rounded-full border border-border px-5.5 py-3.25 font-semibold text-foreground transition-colors hover:border-foreground"
+            className={buttonVariants({ variant: "outline", size: "pill" })}
           >
             <Download aria-hidden="true" className="size-4.5" />
             Download CV

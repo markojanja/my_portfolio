@@ -1,6 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { SkillIcon } from "@/components/icons/skill-icon";
+import { Badge } from "@/components/ui/badge";
 import type { Project } from "@/lib/types";
 import { SKILLS } from "@/lib/skills";
 import { formatMonthYear } from "@/lib/format-date";
@@ -32,13 +33,15 @@ export function ProjectCard({ project }: { project: Project }) {
 
         <ul aria-label="Built with" className="mb-5.5 flex flex-wrap gap-2">
           {project.skills.map((skill) => (
-            <li
+            <Badge
               key={skill}
-              className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-2.75 py-1 text-sm text-secondary-foreground"
+              variant="secondary"
+              render={<li />}
+              className="h-auto gap-1.5 px-2.75 py-1 text-sm font-normal [&>svg]:size-3.5!"
             >
               <SkillIcon icon={SKILLS[skill].icon} className="size-3.5" />
               {SKILLS[skill].name}
-            </li>
+            </Badge>
           ))}
         </ul>
 

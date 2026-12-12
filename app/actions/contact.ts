@@ -1,0 +1,44 @@
+"use server";
+import { messageSchema } from "@/lib/validation/contact";
+import { z } from "zod";
+
+export type ContactState =
+  | {
+      success?: boolean;
+      errors?: Record<string, string[] | undefined>;
+      formError?: string;
+      values?: Record<string, string>;
+    }
+  | undefined;
+
+const FIELDS = messageSchema.keyof().options;
+
+function submittedValues(formData: FormData) {
+  return Object.fromEntries(
+    FIELDS.map((field) => {
+      const value = formData.get(field);
+      return [field, typeof value === "string" ? value : ""];
+    }),
+  );
+}
+
+export async function sendMessage(
+  _prevState: ContactState,
+  formData: FormData,
+): Promise<ContactState> {
+  if (formData.get("website")) return { success: true };
+
+  const values = submittedValues(formData);
+  const res = messageSchema.safeParse(values);
+
+  if (!res.success)
+    return { errors: z.flattenError(res.error).fieldErrors, values };
+
+  try {
+    console.log(res.data);
+    return { success: true };
+  } catch (error) {
+    console.log("sendError: could not save the messaege", error);
+    return { formError: "Message was not sent, please try later.", values };
+  }
+}
