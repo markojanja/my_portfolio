@@ -41,3 +41,9 @@ yarn-error.log*
 next-env.d.ts
 CLAUDE.md
 AGENTS.md
+
+#prisma
+/lib/generated/prisma
+.agents/
+.claude/
+.windsurf/
