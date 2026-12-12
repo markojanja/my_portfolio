@@ -59,7 +59,7 @@ export function ApiPanel() {
         {/* Response meta */}
         <div
           aria-live="polite"
-          className="flex min-h-[39px] gap-4.5 border-y border-panel-border px-3.5 py-2.5 text-[0.8rem] text-panel-muted"
+          className="flex min-h-9.75 gap-4.5 border-y border-panel-border px-3.5 py-2.5 text-[0.8rem] text-panel-muted"
         >
           <span className="text-syntax-key">200 OK</span>
           <span>142 ms</span>
@@ -70,14 +70,12 @@ export function ApiPanel() {
         <div className="code-lines h-75 overflow-auto py-4 lg:h-70">
           <span className="text-panel-muted">{"{"}</span>
           <span>
-            {"  "}
             <span className="text-syntax-key">{'"name"'}</span>
             <span className="text-panel-muted">: </span>
             <span className="text-syntax-string">{'"Marko Janjic"'}</span>
             <span className="text-panel-muted">,</span>
           </span>
           <span>
-            {"  "}
             <span className="text-syntax-key">{'"role"'}</span>
             <span className="text-panel-muted">: </span>
             <span className="text-syntax-string">
@@ -86,28 +84,24 @@ export function ApiPanel() {
             <span className="text-panel-muted">,</span>
           </span>
           <span>
-            {"  "}
             <span className="text-syntax-key">{'"location"'}</span>
             <span className="text-panel-muted">: </span>
             <span className="text-syntax-string">{'"Belgrade, Serbia"'}</span>
             <span className="text-panel-muted">,</span>
           </span>
           <span>
-            {"  "}
             <span className="text-syntax-key">{'"public_repos"'}</span>
             <span className="text-panel-muted">: </span>
             <span className="text-syntax-number">29</span>
             <span className="text-panel-muted">,</span>
           </span>
           <span>
-            {"  "}
             <span className="text-syntax-key">{'"open_to_work"'}</span>
             <span className="text-panel-muted">: </span>
             <span className="text-syntax-boolean">true</span>
             <span className="text-panel-muted">,</span>
           </span>
           <span>
-            {"  "}
             <span className="text-syntax-key">{'"looking_for"'}</span>
             <span className="text-panel-muted">: [</span>
             <span className="text-syntax-string">{'"full-stack role"'}</span>
@@ -116,7 +110,6 @@ export function ApiPanel() {
             <span className="text-panel-muted">],</span>
           </span>
           <span>
-            {"  "}
             <span className="text-syntax-key">{'"github"'}</span>
             <span className="text-panel-muted">: </span>
             <span className="text-syntax-string">
