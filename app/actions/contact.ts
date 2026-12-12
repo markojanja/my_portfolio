@@ -39,6 +39,10 @@ export async function sendMessage(
     return { success: true };
   } catch (error) {
     console.log("sendError: could not save the messaege", error);
-    return { formError: "Message was not sent, please try later.", values };
+    return {
+      formError:
+        "Your message didn't send. Try again in a few minutes, or email me instead.",
+      values,
+    };
   }
 }

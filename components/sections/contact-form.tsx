@@ -1,7 +1,7 @@
 "use client";
 
 import { sendMessage } from "@/app/actions/contact";
-import { useActionState } from "react";
+import { useActionState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -9,13 +9,26 @@ import { Textarea } from "@/components/ui/textarea";
 
 export default function ContactForm() {
   const [state, formAction, pending] = useActionState(sendMessage, undefined);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (!state?.errors) return;
+    formRef.current
+      ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+      ?.focus();
+  }, [state]);
 
   const nameError = state?.errors?.name?.[0];
   const emailError = state?.errors?.email?.[0];
   const messageError = state?.errors?.message?.[0];
 
   return (
-    <form action={formAction} noValidate className="grid min-w-0 gap-4">
+    <form
+      ref={formRef}
+      action={formAction}
+      noValidate
+      className="grid min-w-0 gap-4"
+    >
       <Field className="gap-1.5">
         <FieldLabel htmlFor="name" className="text-[0.95rem]">
           Name
@@ -46,7 +59,7 @@ export default function ContactForm() {
           autoComplete="email"
           defaultValue={state?.values?.email}
           aria-invalid={Boolean(emailError)}
-          aria-describedby={emailError ? "name-error" : undefined}
+          aria-describedby={emailError ? "email-error" : undefined}
           className="h-auto px-3.5 py-3 bg-card md:text-base dark:bg-card focus-visible:border-primary focus-visible:ring-secondary aria-invalid:focus-visible:border-destructive"
         />
         {emailError ? (
@@ -63,7 +76,7 @@ export default function ContactForm() {
           required
           defaultValue={state?.values?.message}
           aria-invalid={Boolean(messageError)}
-          aria-describedby={messageError ? "name-error" : undefined}
+          aria-describedby={messageError ? "message-error" : undefined}
           className="min-h-35 resize-y h-auto px-3.5 py-3 bg-card md:text-base dark:bg-card focus-visible:border-primary focus-visible:ring-secondary aria-invalid:focus-visible:border-destructive"
         />
         {messageError ? (
@@ -81,7 +94,9 @@ export default function ContactForm() {
         aria-live="polite"
         className="min-h-[1.6em] font-semibold text-primary"
       >
-        {state?.success ? "Thanks, your message was sent." : state?.formError}
+        {state?.success
+          ? "Thanks, your message was sent. I'll reply within two days."
+          : state?.formError}
       </p>
     </form>
   );
