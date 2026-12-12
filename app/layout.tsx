@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { SiteHeader } from "@/components/layout/site-header";
 
 const sans = Bricolage_Grotesque({
   subsets: ["latin"],

@@ -116,6 +116,7 @@ export function ApiPanel() {
             <span className="text-panel-muted">],</span>
           </span>
           <span>
+            {"  "}
             <span className="text-syntax-key">{'"github"'}</span>
             <span className="text-panel-muted">: </span>
             <span className="text-syntax-string">

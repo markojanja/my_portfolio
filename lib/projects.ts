@@ -4,12 +4,20 @@ export const projects: Project[] = [
   {
     slug: "btcalculator",
     name: "BTCalculator",
-    excerpt: "A task board and trading calculators for a customer support team.",
+    excerpt:
+      "A task board and trading calculators for a customer support team.",
     description:
       "Agents move tickets across a Kanban board, write rich-text notes with pasted images, and get live notifications when a task is assigned or commented on. Admins, managers and support staff each see different things. Calculators for PIP, profit and loss, margin and swap sit next to the board.",
-    skills: ["react", "tailwind", "express", "prisma", "postgresql", "socketio"],
+    skills: [
+      "react",
+      "tailwind",
+      "express",
+      "prisma",
+      "postgresql",
+      "socketio",
+    ],
     repoUrl: "https://github.com/markojanja/btcalculator",
-    liveUrl: null,
+    liveUrl: "https://btccalculator.netlify.app/",
     imageUrl: null,
     startedAt: new Date("2025-01"),
     endedAt: new Date("2026-12"),
@@ -32,7 +40,8 @@ export const projects: Project[] = [
   {
     slug: "inventory-app",
     name: "Inventory App",
-    excerpt: "Products and categories, with filters for low, high and out-of-stock items.",
+    excerpt:
+      "Products and categories, with filters for low, high and out-of-stock items.",
     description:
       "I wrote every query in plain SQL with node-postgres, without an ORM. Only admins can delete products or categories, and express-validator checks every form before anything reaches the database.",
     skills: ["express", "postgresql", "passport"],
