@@ -18,9 +18,8 @@ export function SiteFooter() {
           </a>
         </li>
         <li>
-          {/* TODO: real LinkedIn profile URL */}
           <a
-            href="#"
+            href="https://www.linkedin.com/in/marko-janjic-a8809585/"
             className="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-foreground"
           >
             <FaLinkedin aria-hidden="true" className="size-4" />

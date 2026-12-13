@@ -43,7 +43,7 @@ export async function sendMessage(
     console.error("sendError: could not save the message", error);
     return {
       formError:
-        "Your message didn't send. Try again in a few minutes, or email me instead.",
+        "Your message didn't send. Try again in a few minutes, or message me on LinkedIn.",
       values,
     };
   }
