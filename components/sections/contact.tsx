@@ -1,6 +1,4 @@
-import { Download } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
 import ContactForm from "./contact-form";
 
 export function Contact() {
@@ -25,7 +23,7 @@ export function Contact() {
         <h2 id="contact-title" className="mb-3.5 text-title">
           Let&apos;s talk
         </h2>
-        <p className="mb-6 max-w-[54ch] text-pretty text-muted-foreground">
+        <p className="max-w-[54ch] text-pretty text-muted-foreground">
           Use the form or message me on{" "}
           <a
             href="https://www.linkedin.com/in/marko-janjic-a8809585/"
@@ -38,14 +36,6 @@ export function Contact() {
           </a>
           . I reply within two days.
         </p>
-        <a
-          href="/Marko-Janjic-CV.pdf"
-          download
-          className={buttonVariants({ variant: "outline", size: "pill" })}
-        >
-          <Download aria-hidden="true" className="size-4.5" />
-          Download my CV
-        </a>
       </div>
       <ContactForm />
     </section>

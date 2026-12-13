@@ -1,4 +1,3 @@
-import { Download } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { ApiPanel } from "./api-panel";
 
@@ -22,14 +21,6 @@ export function Hero() {
         <div className="flex flex-wrap gap-3">
           <a href="#projects" className={buttonVariants({ size: "pill" })}>
             See my projects
-          </a>
-          <a
-            href="/Marko-Janjic-CV.pdf"
-            download
-            className={buttonVariants({ variant: "outline", size: "pill" })}
-          >
-            <Download aria-hidden="true" className="size-4.5" />
-            Download CV
           </a>
         </div>
       </div>

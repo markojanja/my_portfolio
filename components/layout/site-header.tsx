@@ -1,6 +1,4 @@
-import { Download } from "lucide-react";
 import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "./theme-toggle";
 import { LINKS } from "@/lib/nav";
 import { MobileNav } from "./mobile-nav";
@@ -30,18 +28,6 @@ export function SiteHeader() {
               </Link>
             </li>
           ))}
-          <li>
-            <a
-              href="/Marko-Janjic-CV.pdf"
-              download
-              className={buttonVariants({ size: "pill-sm" })}
-            >
-              <Download aria-hidden="true" className="size-4.5" />
-              <span>
-                <span className="max-md:sr-only">Download </span>CV
-              </span>
-            </a>
-          </li>
           <li>
             <ThemeToggle />
           </li>

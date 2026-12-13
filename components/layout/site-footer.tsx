@@ -1,4 +1,3 @@
-import { FileText } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa6";
 import { SiGithub } from "react-icons/si";
 
@@ -24,16 +23,6 @@ export function SiteFooter() {
           >
             <FaLinkedin aria-hidden="true" className="size-4" />
             LinkedIn
-          </a>
-        </li>
-        <li>
-          <a
-            href="/Marko-Janjic-CV.pdf"
-            download
-            className="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-foreground"
-          >
-            <FileText aria-hidden="true" className="size-4" />
-            CV (PDF)
           </a>
         </li>
       </ul>
