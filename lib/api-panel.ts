@@ -1,10 +1,15 @@
-import { projects } from "@/lib/projects";
-import { SKILLS, SKILL_CATEGORIES } from "@/lib/skills";
+import { getFeaturedProjects } from "./queries/projects";
+import { getSkills } from "./queries/skills";
+import { SkillCategory } from "./generated/prisma/client";
 
 export const ENDPOINTS = ["/me", "/projects", "/stack"] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 
-export function getApiResponses(): Record<Endpoint, unknown> {
+export async function getApiResponses(): Promise<Record<Endpoint, unknown>> {
+  const [projects, skills] = await Promise.all([
+    getFeaturedProjects(),
+    getSkills(),
+  ]);
   return {
     "/me": {
       name: "Marko Janjic",
@@ -20,15 +25,15 @@ export function getApiResponses(): Record<Endpoint, unknown> {
       const end = project.endedAt ? project.endedAt.getUTCFullYear() : "now";
       return {
         name: project.name,
-        stack: project.skills.map((skill) => SKILLS[skill].name),
+        stack: project.skills.map((skill) => skill.name),
         years: start === end ? `${start}` : `${start}–${end}`,
         live: project.liveUrl,
       };
     }),
     "/stack": Object.fromEntries(
-      SKILL_CATEGORIES.map((category) => [
-        category,
-        Object.values(SKILLS)
+      Object.values(SkillCategory).map((category) => [
+        category.toLowerCase(),
+        skills
           .filter((skill) => skill.category === category)
           .map((skill) => skill.name),
       ]),

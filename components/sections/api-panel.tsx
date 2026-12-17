@@ -15,8 +15,8 @@ const TOKEN_CLASS: Record<Token["kind"], string> = {
   punct: "text-panel-muted",
 };
 
-export function ApiPanel() {
-  const responses = getApiResponses();
+export async function ApiPanel() {
+  const responses = await getApiResponses();
 
   return (
     <div>
