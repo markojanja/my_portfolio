@@ -2,11 +2,10 @@ import { ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { SkillIcon } from "@/components/icons/skill-icon";
 import { Badge } from "@/components/ui/badge";
-import type { Project } from "@/lib/types";
-import { SKILLS } from "@/lib/skills";
+import type { ProjectCardWithSkills } from "@/lib/queries/projects";
 import { formatMonthYear } from "@/lib/format-date";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project }: { project: ProjectCardWithSkills }) {
   return (
     <article className="grid items-center gap-9 border-dashed border-border py-10 not-first:border-t lg:grid-cols-[1fr_1.15fr] lg:gap-12">
       <div className="min-w-0">
@@ -34,13 +33,13 @@ export function ProjectCard({ project }: { project: Project }) {
         <ul aria-label="Built with" className="mb-5.5 flex flex-wrap gap-2">
           {project.skills.map((skill) => (
             <Badge
-              key={skill}
+              key={skill.slug}
               variant="secondary"
               render={<li />}
               className="h-auto gap-1.5 px-2.75 py-1 text-sm font-normal [&>svg]:size-3.5!"
             >
-              <SkillIcon icon={SKILLS[skill].icon} className="size-3.5" />
-              {SKILLS[skill].name}
+              <SkillIcon icon={skill.icon} className="size-3.5" />
+              {skill.name}
             </Badge>
           ))}
         </ul>

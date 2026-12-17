@@ -1,7 +1,8 @@
 import { ProjectCard } from "./project-card";
-import { projects } from "@/lib/projects";
+import { getFeaturedProjects } from "@/lib/queries/projects";
 
-export function Projects() {
+export async function Projects() {
+  const projects = await getFeaturedProjects();
   return (
     <section
       id="projects"
