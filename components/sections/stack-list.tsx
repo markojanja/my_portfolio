@@ -1,18 +1,20 @@
 import { Fragment } from "react";
 import { SkillIcon } from "@/components/icons/skill-icon";
-import { SKILLS, SKILL_CATEGORIES, type SkillCategory } from "@/lib/skills";
+import { SkillCategory } from "@/lib/generated/prisma/client";
+import { getSkills } from "@/lib/queries/skills";
 
+const SKILL_CATEGORIES = Object.values(SkillCategory);
 const CATEGORY_LABELS: Record<SkillCategory, string> = {
-  frontend: "Frontend",
-  backend: "Backend",
-  fullstack: "Full stack",
-  database: "Database",
-  tools: "Tools",
+  FRONTEND: "Frontend",
+  BACKEND: "Backend",
+  FULLSTACK: "Full stack",
+  DATABASE: "Database",
+  TOOLS: "Tools",
 };
 
-const skillEntries = Object.entries(SKILLS);
+export async function StackList() {
+  const skills = await getSkills();
 
-export function StackList() {
   return (
     <>
       <h2 id="stack-title" className="mb-6 text-title">
@@ -28,11 +30,11 @@ export function StackList() {
               {CATEGORY_LABELS[category]}
             </dt>
             <dd className="flex flex-wrap gap-x-4 gap-y-2 font-medium">
-              {skillEntries
-                .filter(([, skill]) => skill.category === category)
-                .map(([slug, skill]) => (
+              {skills
+                .filter((skill) => skill.category === category)
+                .map((skill) => (
                   <span
-                    key={slug}
+                    key={skill.slug}
                     className="inline-flex items-center gap-1.75"
                   >
                     <SkillIcon
