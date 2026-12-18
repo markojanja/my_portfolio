@@ -1,4 +1,4 @@
-export default function AdminLayout({
+export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
