@@ -1,4 +1,6 @@
+"use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ExternalLink,
   FolderKanban,
@@ -40,9 +42,11 @@ const NAV_GROUPS = [
 
 // Menu items: a teal bar on the left marks the active page.
 const itemClass =
-  "relative h-9 text-sidebar-foreground/70 hover:text-sidebar-foreground data-active:text-sidebar-foreground data-active:[&_svg]:text-sidebar-primary before:absolute before:inset-y-2 before:-left-2 before:w-0.75 before:rounded-r-full before:bg-sidebar-primary before:opacity-0 data-active:before:opacity-100 group-data-[collapsible=icon]:before:hidden";
+  "relative h-9 text-sidebar-foreground/70 hover:text-sidebar-foreground data-active:text-sidebar-foreground data-active:[&_svg]:text-sidebar-primary before:absolute before:inset-y-2 before:left-0 before:w-0.75 before:rounded-r-full before:bg-sidebar-primary before:opacity-0 data-active:before:opacity-100 group-data-[collapsible=icon]:before:hidden";
 
 export function AppSidebar() {
+  const pathname = usePathname();
+
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="px-4 pt-5 pb-4">
@@ -74,19 +78,30 @@ export function AppSidebar() {
             </SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu className="gap-0.5">
-                {group.items.map((item) => (
-                  <SidebarMenuItem key={item.href}>
-                    {/* TODO(you): isActive={pathname === item.href} (needs "use client" + usePathname) */}
-                    <SidebarMenuButton
-                      tooltip={item.label}
-                      render={<Link href={item.href} />}
-                      className={itemClass}
-                    >
-                      <item.icon aria-hidden="true" />
-                      <span>{item.label}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
+                {group.items.map((item) => {
+                  const isActive =
+                    pathname === item.href ||
+                    (item.href !== "/dashboard" &&
+                      pathname.startsWith(`${item.href}/`));
+                  return (
+                    <SidebarMenuItem key={item.href}>
+                      <SidebarMenuButton
+                        tooltip={item.label}
+                        render={
+                          <Link
+                            href={item.href}
+                            aria-current={isActive ? "page" : undefined}
+                          />
+                        }
+                        isActive={isActive}
+                        className={itemClass}
+                      >
+                        <item.icon aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                })}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
