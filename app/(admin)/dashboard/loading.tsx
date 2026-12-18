@@ -2,7 +2,7 @@ export default function Loading() {
   return (
     <div
       role="status"
-      className="grid min-h-svh place-items-center px-6 text-muted-foreground"
+      className="grid place-items-center py-24 text-muted-foreground"
     >
       <p className="inline-flex items-center gap-3 font-medium">
         <span aria-hidden="true" className="relative flex size-2.5">

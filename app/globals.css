@@ -192,14 +192,15 @@
   --chart-4: #7a9c9e;
   --chart-5: #f5c46a;
 
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0d2326;
-  --sidebar-primary: #0b7377;
-  --sidebar-primary-foreground: #eef4f3;
-  --sidebar-accent: #d2ebe8;
-  --sidebar-accent-foreground: #0d2326;
-  --sidebar-border: #cbdcda;
-  --sidebar-ring: #0b7377;
+  /* Dashboard sidebar: dark in both themes, same surface as the API panel */
+  --sidebar: #0d2326;
+  --sidebar-foreground: #dcedeb;
+  --sidebar-primary: #62d8d0;
+  --sidebar-primary-foreground: #0d2326;
+  --sidebar-accent: #17363a;
+  --sidebar-accent-foreground: #f0f6f5;
+  --sidebar-border: #1e3d40;
+  --sidebar-ring: #62d8d0;
 
   /* API panel: dark in both themes */
   --panel: #0d2326;
@@ -236,14 +237,14 @@
   --input: #1a3739;
   --ring: #3ccfcb;
 
-  --sidebar: #0b2023;
-  --sidebar-foreground: #e2f0ef;
-  --sidebar-primary: #3ccfcb;
-  --sidebar-primary-foreground: #061517;
-  --sidebar-accent: #0f3336;
-  --sidebar-accent-foreground: #e2f0ef;
-  --sidebar-border: #1a3739;
-  --sidebar-ring: #3ccfcb;
+  --sidebar: #0b2427;
+  --sidebar-foreground: #dcedeb;
+  --sidebar-primary: #62d8d0;
+  --sidebar-primary-foreground: #0b2427;
+  --sidebar-accent: #163a3e;
+  --sidebar-accent-foreground: #f0f6f5;
+  --sidebar-border: #1f4447;
+  --sidebar-ring: #62d8d0;
 
   --panel: #0b2427;
   --panel-border: #1f4447;
