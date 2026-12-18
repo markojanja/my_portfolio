@@ -2,14 +2,14 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { LoginForm } from "./login-form";
 import { Suspense } from "react";
-import { RedirectIfSignedIn } from "./redirect-if -logged-in";
+import { RedirectIfSignedIn } from "./redirect-if-logged-in";
 
 export const metadata = {
   title: "Sign in",
   robots: { index: false, follow: false },
 };
 
-export default async function LoginPage() {
+export default function LoginPage() {
   return (
     <main className="relative isolate grid min-h-svh flex-1 place-items-center overflow-hidden px-6 py-16">
       <Suspense fallback={null}>
