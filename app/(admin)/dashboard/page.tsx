@@ -7,6 +7,10 @@ import {
   getLatestMessages,
   getMessagesCount,
 } from "@/lib/admin/queries/messages";
+import {
+  getFeaturedProjectsCount,
+  getProjectsCount,
+} from "@/lib/admin/queries/projects";
 
 const receivedOn = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
@@ -73,23 +77,7 @@ export default async function Dashboard() {
             Projects
           </h2>
 
-          <dl className="grid grid-cols-2 gap-6">
-            <div>
-              <dt className="text-sm text-muted-foreground">
-                On the home page
-              </dt>
-              <dd className="mt-1 text-4xl font-bold tracking-tight tabular-nums">
-                0
-              </dd>
-            </div>
-            <div>
-              <dt className="text-sm text-muted-foreground">Total</dt>
-              <dd className="mt-1 text-4xl font-bold tracking-tight tabular-nums">
-                0
-              </dd>
-            </div>
-          </dl>
-
+          <ProjectCount />
           <div className="flex flex-wrap gap-3">
             <Link
               href="/dashboard/projects/new"
@@ -165,5 +153,28 @@ async function LatestMessages() {
         </li>
       ))}
     </ul>
+  );
+}
+
+async function ProjectCount() {
+  const [count, featured] = await Promise.all([
+    getProjectsCount(),
+    getFeaturedProjectsCount(),
+  ]);
+  return (
+    <dl className="grid grid-cols-2 gap-6">
+      <div>
+        <dt className="text-sm text-muted-foreground">On the home page</dt>
+        <dd className="mt-1 text-4xl font-bold tracking-tight tabular-nums">
+          {count}
+        </dd>
+      </div>
+      <div>
+        <dt className="text-sm text-muted-foreground">Total</dt>
+        <dd className="mt-1 text-4xl font-bold tracking-tight tabular-nums">
+          {featured}
+        </dd>
+      </div>
+    </dl>
   );
 }

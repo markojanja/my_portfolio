@@ -50,3 +50,19 @@ export async function getProject(id: string) {
     select: projectSelect,
   });
 }
+
+export async function getFeaturedProjectsCount() {
+  requireSession();
+
+  return prisma.project.count({
+    where: {
+      featured: true,
+    },
+  });
+}
+
+export async function getProjectsCount() {
+  requireSession();
+
+  return prisma.project.count();
+}
