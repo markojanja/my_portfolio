@@ -1,23 +1,26 @@
 import { getFeaturedProjects } from "./queries/projects";
 import { getSkills } from "./queries/skills";
+import { getAvailability } from "./queries/availability";
 import { SkillCategory } from "./generated/prisma/client";
 
 export const ENDPOINTS = ["/me", "/projects", "/stack"] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 
 export async function getApiResponses(): Promise<Record<Endpoint, unknown>> {
-  const [projects, skills] = await Promise.all([
+  const [projects, skills, availability] = await Promise.all([
     getFeaturedProjects(),
     getSkills(),
+    getAvailability(),
   ]);
+  const isOpen = availability?.status === "OPEN_TO_WORK";
   return {
     "/me": {
       name: "Marko Janjic",
       role: "Full-stack developer",
       location: "Belgrade, Serbia",
       public_repos: 29,
-      open_to_work: true,
-      looking_for: ["full-stack role", "remote or Belgrade"],
+      open_to_work: isOpen,
+      availability: isOpen ? availability.message : null,
       github: "github.com/markojanja",
     },
     "/projects": projects.map((project) => {
