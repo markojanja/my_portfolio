@@ -42,7 +42,7 @@ async function EditProject({ params }: Props) {
       />
       <DeleteProject
         name={project.name}
-        action={deleteProject.bind(null, project.name)}
+        action={deleteProject.bind(null, project.id)}
       />
     </>
   );

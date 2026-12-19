@@ -107,6 +107,7 @@ export async function deleteProject(id: string): Promise<void> {
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2025";
     if (!alreadyDeleted) throw error;
+    console.warn("deleteProject: no project with id", id);
   }
   updateTag("projects");
   redirect("/dashboard/projects");
