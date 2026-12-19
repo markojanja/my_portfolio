@@ -76,8 +76,10 @@ export default async function Dashboard() {
           <h2 id="projects-title" className="text-lg font-bold">
             Projects
           </h2>
+          <Suspense fallback={<div className="h-16" />}>
+            <ProjectCount />
+          </Suspense>
 
-          <ProjectCount />
           <div className="flex flex-wrap gap-3">
             <Link
               href="/dashboard/projects/new"
@@ -157,7 +159,7 @@ async function LatestMessages() {
 }
 
 async function ProjectCount() {
-  const [count, featured] = await Promise.all([
+  const [total, featured] = await Promise.all([
     getProjectsCount(),
     getFeaturedProjectsCount(),
   ]);
@@ -166,13 +168,13 @@ async function ProjectCount() {
       <div>
         <dt className="text-sm text-muted-foreground">On the home page</dt>
         <dd className="mt-1 text-4xl font-bold tracking-tight tabular-nums">
-          {count}
+          {featured}
         </dd>
       </div>
       <div>
         <dt className="text-sm text-muted-foreground">Total</dt>
         <dd className="mt-1 text-4xl font-bold tracking-tight tabular-nums">
-          {featured}
+          {total}
         </dd>
       </div>
     </dl>

@@ -52,7 +52,7 @@ export async function getProject(id: string) {
 }
 
 export async function getFeaturedProjectsCount() {
-  requireSession();
+  await requireSession();
 
   return prisma.project.count({
     where: {
@@ -62,7 +62,7 @@ export async function getFeaturedProjectsCount() {
 }
 
 export async function getProjectsCount() {
-  requireSession();
+  await requireSession();
 
   return prisma.project.count();
 }
