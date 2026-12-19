@@ -40,3 +40,13 @@ export async function getProjects() {
     orderBy: [{ featured: "desc" }, { sortOrder: "asc" }],
   });
 }
+
+export async function getProject(id: string) {
+  await requireSession();
+  return prisma.project.findUnique({
+    where: {
+      id,
+    },
+    select: projectSelect,
+  });
+}
