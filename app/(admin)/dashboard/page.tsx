@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowRight, Inbox, Plus } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { requireSession } from "@/lib/sessions";
+import { getMessagesCount } from "@/lib/admin/queries/messages";
 
 export default async function Dashboard() {
   const session = await requireSession();
@@ -28,10 +30,9 @@ export default async function Dashboard() {
             >
               <Inbox aria-hidden="true" className="size-5 text-primary" />
               Messages
-              {/* TODO(you): new message count */}
-              <span className="rounded-full bg-secondary px-2.5 py-0.5 text-sm font-semibold text-secondary-foreground">
-                0 new
-              </span>
+              <Suspense fallback={null}>
+                <NewMessageCount />
+              </Suspense>
             </h2>
             <Link
               href="/dashboard/messages"
@@ -102,5 +103,15 @@ export default async function Dashboard() {
         </section>
       </div>
     </>
+  );
+}
+
+async function NewMessageCount() {
+  const count = await getMessagesCount();
+
+  return (
+    <span className="rounded-full bg-secondary px-2.5 py-0.5 text-sm font-semibold text-secondary-foreground">
+      {count} new
+    </span>
   );
 }
