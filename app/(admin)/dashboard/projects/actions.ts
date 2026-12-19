@@ -93,3 +93,21 @@ export async function updateProject(
   updateTag("projects");
   redirect("/dashboard/projects");
 }
+
+export async function deleteProject(id: string): Promise<void> {
+  await requireSession();
+  try {
+    await prisma.project.delete({
+      where: {
+        id,
+      },
+    });
+  } catch (error) {
+    const alreadyDeleted =
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2025";
+    if (!alreadyDeleted) throw error;
+  }
+  updateTag("projects");
+  redirect("/dashboard/projects");
+}

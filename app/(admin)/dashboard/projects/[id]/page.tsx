@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { ProjectForm } from "@/components/dashboard/project-form";
 import { getProject } from "@/lib/admin/queries/projects";
 import { getSkillOptions } from "@/lib/admin/queries/skills";
-import { updateProject } from "../actions";
+import { deleteProject, updateProject } from "../actions";
+import { DeleteProject } from "../delete-project";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -38,6 +39,10 @@ async function EditProject({ params }: Props) {
         action={updateProject.bind(null, project.id)}
         project={project}
         skills={skills}
+      />
+      <DeleteProject
+        name={project.name}
+        action={deleteProject.bind(null, project.name)}
       />
     </>
   );
