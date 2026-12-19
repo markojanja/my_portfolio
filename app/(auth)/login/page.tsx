@@ -15,12 +15,10 @@ export default function LoginPage() {
       <Suspense fallback={null}>
         <RedirectIfSignedIn />
       </Suspense>
-      {/* Background: dot grid that fades out toward the edges */}
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(color-mix(in_oklab,var(--color-primary)_35%,transparent)_1.4px,transparent_1.4px)] bg-size-[22px_22px] mask-[radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
       />
-      {/* Background: soft teal glow behind the card */}
       <div
         aria-hidden="true"
         className="absolute top-1/2 left-1/2 -z-10 size-[min(40rem,120vw)] -translate-1/2 rounded-full bg-primary/15 blur-3xl dark:bg-primary/10"

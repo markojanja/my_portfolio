@@ -22,7 +22,6 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 
-// Add new pages here. Each group becomes its own section in the sidebar.
 const NAV_GROUPS = [
   {
     label: "General",
@@ -40,7 +39,6 @@ const NAV_GROUPS = [
   },
 ];
 
-// Menu items: a teal bar on the left marks the active page.
 const itemClass =
   "relative h-9 text-sidebar-foreground/70 hover:text-sidebar-foreground data-active:text-sidebar-foreground data-active:[&_svg]:text-sidebar-primary before:absolute before:inset-y-2 before:left-0 before:w-0.75 before:rounded-r-full before:bg-sidebar-primary before:opacity-0 data-active:before:opacity-100 group-data-[collapsible=icon]:before:hidden";
 
@@ -54,7 +52,6 @@ export function AppSidebar() {
           href="/"
           className="flex items-center gap-2.5 rounded-md text-lg font-extrabold tracking-[-0.02em] text-sidebar-foreground"
         >
-          {/* Short mark, shown when the sidebar is collapsed to icons */}
           <span
             aria-hidden="true"
             className="grid size-8 shrink-0 place-items-center rounded-lg bg-sidebar-primary text-base text-sidebar-primary-foreground"

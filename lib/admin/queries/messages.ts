@@ -25,6 +25,19 @@ export async function getMessages() {
   });
 }
 
+export async function getLatestMessages() {
+  await requireSession();
+
+  return prisma.message.findMany({
+    where: {
+      status: "NEW",
+    },
+    select: messageSelect,
+    orderBy: { createdAt: "desc" },
+    take: 3,
+  });
+}
+
 export async function getMessagesCount() {
   await requireSession();
 

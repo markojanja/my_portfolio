@@ -48,7 +48,6 @@ export async function ApiPanel() {
               value={endpoint}
               className="outline-none"
             >
-              {/* Request bar */}
               <div className="flex items-center gap-2.5 p-3.5">
                 <span className="rounded-md bg-syntax-key px-2 py-1 text-xs font-medium text-panel">
                   GET
@@ -59,13 +58,11 @@ export async function ApiPanel() {
                 </div>
               </div>
 
-              {/* Response meta */}
               <div className="flex min-h-9.75 gap-4.5 border-y border-panel-border px-3.5 py-2.5 text-[0.8rem] text-panel-muted">
                 <span className="text-syntax-key">200 OK</span>
                 <span>{formatSize(responses[endpoint])}</span>
               </div>
 
-              {/* Response body */}
               <div className="code-lines h-75 overflow-auto py-4 lg:h-70">
                 {toLines(responses[endpoint]).map((line, i) => (
                   <span key={i}>
