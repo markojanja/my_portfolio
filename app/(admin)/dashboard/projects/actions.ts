@@ -8,6 +8,14 @@ import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/sessions";
 import { projectSchema } from "@/lib/validation/project";
 import { slugify } from "@/lib/slugify";
+import { after } from "next/server";
+import {
+  apiKey,
+  cloudName,
+  deleteImage,
+  folder,
+  signUploadParams,
+} from "@/lib/cloudinary";
 
 export type ProjectFormState =
   | { errors?: Record<string, string[] | undefined>; formError?: string }
@@ -80,14 +88,30 @@ export async function updateProject(
 
   const { skillIds, ...data } = result.data;
 
+  let oldImageUrl: string | null = null;
+
   try {
+    const existing = await prisma.project.findUnique({
+      where: { id },
+      select: { imageUrl: true },
+    });
+
     await prisma.project.update({
       where: { id },
       data: { ...data, skills: { set: skillIds.map((id) => ({ id })) } },
     });
+
+    if (existing && existing.imageUrl !== data.imageUrl) {
+      oldImageUrl = existing.imageUrl;
+    }
   } catch (error) {
     console.error("updateProject: could not save", error);
     return { formError: "The project wasn't saved. Try again." };
+  }
+
+  if (oldImageUrl) {
+    const url = oldImageUrl;
+    after(() => deleteImage(url));
   }
 
   updateTag("projects");
@@ -96,12 +120,13 @@ export async function updateProject(
 
 export async function deleteProject(id: string): Promise<void> {
   await requireSession();
+
   try {
-    await prisma.project.delete({
-      where: {
-        id,
-      },
+    const { imageUrl } = await prisma.project.delete({
+      where: { id },
+      select: { imageUrl: true },
     });
+    if (imageUrl) after(() => deleteImage(imageUrl));
   } catch (error) {
     const alreadyDeleted =
       error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -109,6 +134,16 @@ export async function deleteProject(id: string): Promise<void> {
     if (!alreadyDeleted) throw error;
     console.warn("deleteProject: no project with id", id);
   }
+
   updateTag("projects");
   redirect("/dashboard/projects");
+}
+
+export async function getUploadSignature() {
+  await requireSession();
+
+  const timestamp = Math.round(Date.now() / 1000);
+  const signature = signUploadParams({ timestamp, folder });
+
+  return { cloudName, apiKey, timestamp, folder, signature };
 }

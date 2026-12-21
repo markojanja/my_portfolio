@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { SkillIcon } from "@/components/icons/skill-icon";
@@ -78,27 +79,51 @@ export function ProjectCard({ project }: { project: ProjectCardWithSkills }) {
         </div>
       </div>
 
-      {/* Screenshot placeholder, shown while imageUrl is null */}
+      {/* Browser frame: the screenshot, or a drawn placeholder without one */}
       <div className="min-w-0">
-        <div
-          aria-hidden="true"
-          className="aspect-16/10.5 overflow-hidden rounded-3xl border border-border bg-card"
-        >
-          <div className="flex gap-1.5 border-b border-border px-3.5 py-3">
+        <div className="flex aspect-16/10.5 flex-col overflow-hidden rounded-3xl border border-border bg-card">
+          <div
+            aria-hidden="true"
+            className="flex shrink-0 gap-1.5 border-b border-border px-3.5 py-3"
+          >
             <i className="size-2.25 rounded-full bg-border" />
             <i className="size-2.25 rounded-full bg-border" />
             <i className="size-2.25 rounded-full bg-border" />
           </div>
-          <div className="grid h-[calc(100%-2.125rem)] grid-cols-[1fr_2fr] grid-rows-[auto_1fr_1fr] gap-2.5 p-4.5">
-            <div className="row-span-3 rounded-md bg-secondary" />
-            <div className="h-9.5 rounded-md bg-primary/85" />
-            <div className="rounded-md bg-secondary" />
-            <div className="rounded-md bg-secondary" />
-          </div>
+          {project.imageUrl ? (
+            <div className="relative min-h-0 flex-1 overflow-hidden">
+              {/* Same image with its bottom edge stretched, so a short
+                  screenshot's own page colour fills the rest of the window */}
+              <Image
+                src={project.imageUrl}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 1200px, 200vw"
+                className="origin-bottom scale-y-[100]"
+              />
+              {/* sizes asks for about twice the displayed width, so small text
+                  in the screenshot stays sharp */}
+              <Image
+                src={project.imageUrl}
+                alt={`Screenshot of ${project.name}`}
+                width={1600}
+                height={940}
+                sizes="(min-width: 1024px) 1200px, 200vw"
+                className="relative block h-auto w-full"
+              />
+            </div>
+          ) : (
+            <div
+              aria-hidden="true"
+              className="grid min-h-0 flex-1 grid-cols-[1fr_2fr] grid-rows-[auto_1fr_1fr] gap-2.5 p-4.5"
+            >
+              <div className="row-span-3 rounded-md bg-secondary" />
+              <div className="h-9.5 rounded-md bg-primary/85" />
+              <div className="rounded-md bg-secondary" />
+              <div className="rounded-md bg-secondary" />
+            </div>
+          )}
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Screenshot placeholder
-        </p>
       </div>
     </article>
   );

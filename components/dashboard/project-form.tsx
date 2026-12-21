@@ -16,6 +16,8 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import type { ProjectItem } from "@/lib/admin/queries/projects";
 import type { SkillOption } from "@/lib/admin/queries/skills";
+import { ImageField } from "@/components/dashboard/image-field";
+import { uploadImage } from "@/lib/upload-image";
 
 type ProjectFormProps = {
   project?: ProjectItem;
@@ -30,7 +32,31 @@ const controlClass =
   "h-auto px-3.5 py-3 bg-card md:text-base dark:bg-card focus-visible:border-primary focus-visible:ring-secondary aria-invalid:focus-visible:border-destructive";
 
 export function ProjectForm({ action, project, skills }: ProjectFormProps) {
-  const [state, formAction, pending] = useActionState(action, undefined);
+  const uploadedRef = useRef<{ key: string; url: string } | null>(null);
+
+  async function saveProject(prevState: ProjectFormState, formData: FormData) {
+    const file = formData.get("image");
+    formData.delete("image");
+
+    if (file instanceof File && file.size > 0) {
+      const key = `${file.name}-${file.size}-${file.lastModified}`;
+      try {
+        if (uploadedRef.current?.key !== key) {
+          uploadedRef.current = { key, url: await uploadImage(file) };
+        }
+        formData.set("imageUrl", uploadedRef.current.url);
+      } catch (error) {
+        const message =
+          error instanceof Error ? error.message : "The image didn't upload.";
+        return { errors: { imageUrl: [message] } };
+      }
+    }
+
+    return action(prevState, formData);
+  }
+
+  const [state, formAction, pending] = useActionState(saveProject, undefined);
+
   const formRef = useRef<HTMLFormElement>(null);
   const errors = state?.errors;
 
@@ -126,6 +152,10 @@ export function ProjectForm({ action, project, skills }: ProjectFormProps) {
             ))}
           </div>
         </FieldSet>
+        <ImageField
+          savedUrl={project?.imageUrl}
+          error={errors?.imageUrl?.[0]}
+        />
       </div>
 
       <div className="grid content-start gap-6 border-t border-border pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
