@@ -1,7 +1,7 @@
 import { Suspense } from "react";
-import { Pencil, Plus, Sparkles, Trash2 } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { SkillIcon } from "@/components/icons/skill-icon";
-import { Button } from "@/components/ui/button";
+
 import {
   Table,
   TableBody,
