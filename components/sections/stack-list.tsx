@@ -2,15 +2,9 @@ import { Fragment } from "react";
 import { SkillIcon } from "@/components/icons/skill-icon";
 import { SkillCategory } from "@/lib/generated/prisma/client";
 import { getSkills } from "@/lib/queries/skills";
+import { CATEGORY_LABELS } from "@/lib/skill-categories";
 
 const SKILL_CATEGORIES = Object.values(SkillCategory);
-const CATEGORY_LABELS: Record<SkillCategory, string> = {
-  FRONTEND: "Frontend",
-  BACKEND: "Backend",
-  FULLSTACK: "Full stack",
-  DATABASE: "Database",
-  TOOLS: "Tools",
-};
 
 export async function StackList() {
   const skills = await getSkills();
