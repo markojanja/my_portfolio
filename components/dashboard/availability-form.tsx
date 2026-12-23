@@ -4,7 +4,7 @@ import {
   updateAvailability,
   type SettingsFormState,
 } from "@/app/(admin)/dashboard/settings/actions";
-import type { AvailabilityItem } from "@/lib/queries/settings";
+import type { AvailabilityItem } from "@/lib/admin/queries/settings";
 import { Button } from "@/components/ui/button";
 import {
   Field,

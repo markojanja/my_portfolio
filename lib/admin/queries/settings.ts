@@ -1,6 +1,6 @@
-import { Prisma } from "../generated/prisma/client";
+import { Prisma } from "../../generated/prisma/client";
 import { prisma } from "@/lib/prisma";
-import { requireSession } from "../sessions";
+import { requireSession } from "../../sessions";
 
 const availabilitySelect = {
   status: true,

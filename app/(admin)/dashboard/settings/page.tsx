@@ -1,6 +1,6 @@
 import { AvailabilityForm } from "@/components/dashboard/availability-form";
 import { Suspense } from "react";
-import { getAvailabilityForEdit } from "@/lib/queries/settings";
+import { getAvailabilityForEdit } from "@/lib/admin/queries/settings";
 
 export default function SettingsPage() {
   return (
