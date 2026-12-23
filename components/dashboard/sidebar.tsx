@@ -7,6 +7,7 @@ import {
   Inbox,
   LayoutGrid,
   Sparkles,
+  Settings,
 } from "lucide-react";
 import {
   Sidebar,
@@ -36,6 +37,10 @@ const NAV_GROUPS = [
       { href: "/dashboard/projects", label: "Projects", icon: FolderKanban },
       { href: "/dashboard/skills", label: "Skills", icon: Sparkles },
     ],
+  },
+  {
+    label: "Account",
+    items: [{ href: "/dashboard/settings", label: "Settings", icon: Settings }],
   },
 ];
 
