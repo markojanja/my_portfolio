@@ -1,6 +1,7 @@
 import { AvailabilityForm } from "@/components/dashboard/availability-form";
 import { Suspense } from "react";
 import { getAvailabilityForEdit } from "@/lib/admin/queries/settings";
+import { PasswordForm } from "@/components/dashboard/password-form";
 
 export default function SettingsPage() {
   return (
@@ -35,6 +36,22 @@ export default function SettingsPage() {
           >
             <AvailabilitySection />
           </Suspense>
+        </section>
+
+        <section
+          aria-labelledby="password-title"
+          className="grid gap-x-12 gap-y-6 py-10 lg:grid-cols-[16rem_minmax(0,1fr)]"
+        >
+          <div>
+            <h2 id="password-title" className="text-lg font-bold">
+              Password
+            </h2>
+            <p className="mt-1 text-sm text-pretty text-muted-foreground">
+              Changing it signs you out everywhere, this browser included.
+              You&apos;ll sign in again with the new one.
+            </p>
+          </div>
+          <PasswordForm />
         </section>
       </div>
     </>

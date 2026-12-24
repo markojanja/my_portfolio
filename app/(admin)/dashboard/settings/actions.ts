@@ -5,6 +5,11 @@ import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/sessions";
 import { availabilitySchema } from "@/lib/validation/settings";
+import { changePasswordSchema } from "@/lib/validation/passwords";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
+import { APIError } from "better-auth/api";
+import { redirect } from "next/navigation";
 
 export type SettingsFormState =
   | {
@@ -39,4 +44,41 @@ export async function updateAvailability(
   updateTag("availability");
   refresh();
   return { success: true };
+}
+
+export async function changePassword(
+  _prevState: SettingsFormState,
+  formData: FormData,
+): Promise<SettingsFormState> {
+  await requireSession();
+  const result = changePasswordSchema.safeParse({
+    confirmPassword: formData.get("confirmPassword"),
+    currentPassword: formData.get("currentPassword"),
+    newPassword: formData.get("newPassword"),
+  });
+  if (!result.success) {
+    return { errors: z.flattenError(result.error).fieldErrors };
+  }
+
+  const requestHeaders = await headers();
+  try {
+    await auth.api.changePassword({
+      body: {
+        currentPassword: result.data.currentPassword,
+        newPassword: result.data.newPassword,
+      },
+      headers: requestHeaders,
+    });
+  } catch (error) {
+    if (error instanceof APIError && error.body?.code === "INVALID_PASSWORD") {
+      return {
+        errors: { currentPassword: ["That's not your current password."] },
+      };
+    }
+
+    console.error("changePassword: could not change", error);
+    return { formError: "Your password wasn't changed. Try again." };
+  }
+  await auth.api.revokeSessions({ headers: requestHeaders });
+  redirect("/login");
 }
