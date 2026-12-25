@@ -10,3 +10,15 @@ export const availabilitySchema = z
     path: ["message"],
     error: "Enter a message to show on your site.",
   });
+
+export const cvSchema = z.object({
+  url: z
+    .url({
+      protocol: /^https$/,
+      hostname: /^res\.cloudinary\.com$/,
+      error: "Upload the CV with this form.",
+    })
+    .refine((url) => url.includes("/raw/upload/"), {
+      error: "Upload the CV as a PDF.",
+    }),
+});

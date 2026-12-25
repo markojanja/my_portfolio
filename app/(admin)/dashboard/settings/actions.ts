@@ -4,12 +4,14 @@ import { refresh, updateTag } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireSession } from "@/lib/sessions";
-import { availabilitySchema } from "@/lib/validation/settings";
+import { availabilitySchema, cvSchema } from "@/lib/validation/settings";
 import { changePasswordSchema } from "@/lib/validation/passwords";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { APIError } from "better-auth/api";
 import { redirect } from "next/navigation";
+import { deleteCv } from "@/lib/cloudinary";
+import { after } from "next/server";
 
 export type SettingsFormState =
   | {
@@ -42,6 +44,44 @@ export async function updateAvailability(
   }
 
   updateTag("availability");
+  refresh();
+  return { success: true };
+}
+
+export async function updateCv(
+  _prevState: SettingsFormState,
+  formData: FormData,
+): Promise<SettingsFormState> {
+  await requireSession();
+  const result = cvSchema.safeParse(Object.fromEntries(formData));
+  if (!result.success) {
+    return { errors: z.flattenError(result.error).fieldErrors };
+  }
+  let oldUrl: string | null = null;
+  try {
+    const existing = await prisma.cv.findUnique({
+      where: { id: "main" },
+      select: { url: true },
+    });
+
+    await prisma.cv.upsert({
+      where: { id: "main" },
+      update: result.data,
+      create: { id: "main", ...result.data },
+    });
+    if (existing && existing.url !== result.data.url) {
+      oldUrl = existing.url;
+    }
+  } catch (error) {
+    console.error("updateCv: could not save", error);
+    return { formError: "Your CV wasn't saved. Try again." };
+  }
+  if (oldUrl) {
+    const url = oldUrl;
+    after(() => deleteCv(url));
+  }
+
+  updateTag("cv");
   refresh();
   return { success: true };
 }

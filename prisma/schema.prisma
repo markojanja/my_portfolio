@@ -141,3 +141,9 @@ model Availability {
   message   String
   updatedAt DateTime           @default(now()) @updatedAt
 }
+
+model Cv {
+  id        String   @id @default("main")
+  url       String
+  updatedAt DateTime @default(now()) @updatedAt
+}

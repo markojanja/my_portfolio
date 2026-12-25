@@ -44,3 +44,19 @@ export async function deleteImage(url: string) {
     console.error(`Cloudinary: could not delete ${publicId}`, error);
   }
 }
+
+const CV_PREFIX = `https://res.cloudinary.com/${cloudName}/raw/upload/`;
+
+export async function deleteCv(url: string) {
+  if (!url.startsWith(CV_PREFIX)) return;
+  const publicId = url.slice(CV_PREFIX.length).replace(/^v\d+\//, "");
+  if (!publicId.startsWith(`${folder}/`)) return;
+  try {
+    await cloudinary.uploader.destroy(publicId, {
+      resource_type: "raw",
+      invalidate: true,
+    });
+  } catch (error) {
+    console.error(`Cloudinary: could not delete ${publicId}`, error);
+  }
+}

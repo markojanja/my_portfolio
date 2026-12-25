@@ -1,7 +1,11 @@
 import { AvailabilityForm } from "@/components/dashboard/availability-form";
 import { Suspense } from "react";
-import { getAvailabilityForEdit } from "@/lib/admin/queries/settings";
+import {
+  getAvailabilityForEdit,
+  getCvForEdit,
+} from "@/lib/admin/queries/settings";
 import { PasswordForm } from "@/components/dashboard/password-form";
+import { CvForm } from "@/components/dashboard/cv-form";
 
 export default function SettingsPage() {
   return (
@@ -39,6 +43,30 @@ export default function SettingsPage() {
         </section>
 
         <section
+          aria-labelledby="cv-title"
+          className="grid gap-x-12 gap-y-6 py-10 lg:grid-cols-[16rem_minmax(0,1fr)]"
+        >
+          <div>
+            <h2 id="cv-title" className="text-lg font-bold">
+              CV
+            </h2>
+            <p className="mt-1 text-sm text-pretty text-muted-foreground">
+              Anyone can open it, so leave out your home address, phone number
+              and personal email.
+            </p>
+          </div>
+          <Suspense
+            fallback={
+              <p role="status" className="text-muted-foreground">
+                Loading CV…
+              </p>
+            }
+          >
+            <CvSection />
+          </Suspense>
+        </section>
+
+        <section
           aria-labelledby="password-title"
           className="grid gap-x-12 gap-y-6 py-10 lg:grid-cols-[16rem_minmax(0,1fr)]"
         >
@@ -61,4 +89,9 @@ export default function SettingsPage() {
 async function AvailabilitySection() {
   const availability = await getAvailabilityForEdit();
   return <AvailabilityForm availability={availability} />;
+}
+
+async function CvSection() {
+  const cv = await getCvForEdit();
+  return <CvForm cv={cv} />;
 }

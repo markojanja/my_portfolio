@@ -1,6 +1,7 @@
-import { Prisma } from "../../generated/prisma/client";
+import "server-only";
+import { Prisma } from "@/lib/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
-import { requireSession } from "../../sessions";
+import { requireSession } from "@/lib/sessions";
 
 const availabilitySelect = {
   status: true,
@@ -17,5 +18,22 @@ export async function getAvailabilityForEdit() {
   return prisma.availability.findUnique({
     where: { id: "main" },
     select: availabilitySelect,
+  });
+}
+
+const cvSelect = {
+  url: true,
+  updatedAt: true,
+} satisfies Prisma.CvSelect;
+
+export type CvItem = Prisma.CvGetPayload<{
+  select: typeof cvSelect;
+}>;
+
+export async function getCvForEdit() {
+  await requireSession();
+  return prisma.cv.findUnique({
+    where: { id: "main" },
+    select: cvSelect,
   });
 }
