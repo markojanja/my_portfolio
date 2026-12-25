@@ -1,4 +1,5 @@
 import { StackList } from "./stack-list";
+import { Timeline } from "./timeline";
 
 export function About() {
   return (
@@ -28,45 +29,11 @@ export function About() {
       <div className="min-w-0">
         <StackList />
       </div>
-
-      {/* Timeline: full width under both columns. One line runs through
-          all four steps; the teal dots mark where each step starts. */}
       <div className="min-w-0 lg:col-span-2">
         <h3 id="timeline-title" className="mb-6 text-lg font-semibold">
           How my projects grew
         </h3>
-        <ol
-          aria-labelledby="timeline-title"
-          className="grid gap-y-8 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          <li className="relative border-t border-border pt-5 pr-6 before:absolute before:-top-1.25 before:left-0 before:size-2.5 before:rounded-full before:bg-primary">
-            <span className="mb-1.5 block text-sm text-muted-foreground">
-              2021 to 2022
-            </span>
-            HTML, CSS and JavaScript. Landing pages, a calculator, Tic-Tac-Toe
-            and Etch-a-Sketch.
-          </li>
-          <li className="relative border-t border-border pt-5 pr-6 before:absolute before:-top-1.25 before:left-0 before:size-2.5 before:rounded-full before:bg-primary">
-            <span className="mb-1.5 block text-sm text-muted-foreground">
-              2023
-            </span>
-            Bigger JavaScript apps and React: a CV maker, a memory game and
-            Battleship.
-          </li>
-          <li className="relative border-t border-border pt-5 pr-6 before:absolute before:-top-1.25 before:left-0 before:size-2.5 before:rounded-full before:bg-primary">
-            <span className="mb-1.5 block text-sm text-muted-foreground">
-              2024
-            </span>
-            Node, Express and SQL. A message board, the Inventory App and the
-            Bookstore.
-          </li>
-          <li className="relative border-t border-border pt-5 pr-6 before:absolute before:-top-1.25 before:left-0 before:size-2.5 before:rounded-full before:bg-primary">
-            <span className="mb-1.5 block text-sm text-muted-foreground">
-              2025 to 2026
-            </span>
-            Prisma and PostgreSQL. File Uploader, then BTCalculator.
-          </li>
-        </ol>
+        <Timeline />
       </div>
     </section>
   );
