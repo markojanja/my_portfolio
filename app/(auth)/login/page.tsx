@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { LoginForm } from "./login-form";
-import { Suspense } from "react";
-import { RedirectIfSignedIn } from "./redirect-if-logged-in";
 
 export const metadata = {
   title: "Sign in",
@@ -12,9 +10,6 @@ export const metadata = {
 export default function LoginPage() {
   return (
     <main className="relative isolate grid min-h-svh flex-1 place-items-center overflow-hidden px-6 py-16">
-      <Suspense fallback={null}>
-        <RedirectIfSignedIn />
-      </Suspense>
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-[radial-gradient(color-mix(in_oklab,var(--color-primary)_35%,transparent)_1.4px,transparent_1.4px)] bg-size-[22px_22px] mask-[radial-gradient(ellipse_at_center,black_20%,transparent_70%)]"
