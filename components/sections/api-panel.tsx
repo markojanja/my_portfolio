@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   ENDPOINTS,
   formatSize,
@@ -6,6 +6,13 @@ import {
   toLines,
   type Token,
 } from "@/lib/api-panel";
+import {
+  ApiPanelTabs,
+  MethodBadge,
+  ResponseLine,
+  ResponseStatus,
+  TypedPath,
+} from "./api-panel-motion";
 
 const TOKEN_CLASS: Record<Token["kind"], string> = {
   key: "text-syntax-key",
@@ -23,9 +30,9 @@ export async function ApiPanel() {
       <div
         role="region"
         aria-label="Example API request about Marko"
-        className="overflow-hidden rounded-3xl border border-panel-border bg-panel font-mono text-sm text-panel-foreground shadow-panel"
+        className="overflow-hidden rounded-3xl border border-panel-border bg-panel font-mono text-sm text-panel-foreground shadow-panel scheme-dark"
       >
-        <Tabs defaultValue="/me" className="gap-0">
+        <ApiPanelTabs defaultValue="/me">
           <TabsList
             variant="line"
             aria-label="Endpoints"
@@ -49,34 +56,34 @@ export async function ApiPanel() {
               className="outline-none"
             >
               <div className="flex items-center gap-2.5 p-3.5">
-                <span className="rounded-md bg-syntax-key px-2 py-1 text-xs font-medium text-panel">
-                  GET
-                </span>
+                <MethodBadge>GET</MethodBadge>
                 <div className="min-w-0 flex-1 overflow-hidden rounded-lg border border-panel-border bg-white/5 px-3 py-2.25 whitespace-nowrap">
                   <span className="text-panel-muted">localhost:3000</span>
-                  <span>/api{endpoint}</span>
+                  <TypedPath path={`/api${endpoint}`} />
                 </div>
               </div>
 
-              <div className="flex min-h-9.75 gap-4.5 border-y border-panel-border px-3.5 py-2.5 text-[0.8rem] text-panel-muted">
-                <span className="text-syntax-key">200 OK</span>
-                <span>{formatSize(responses[endpoint])}</span>
+              <div className="min-h-9.75 border-y border-panel-border px-3.5 py-2.5 text-[0.8rem] text-panel-muted">
+                <ResponseStatus>
+                  <span className="text-syntax-key">200 OK</span>
+                  <span>{formatSize(responses[endpoint])}</span>
+                </ResponseStatus>
               </div>
 
               <div className="code-lines h-75 overflow-auto py-4 lg:h-70">
                 {toLines(responses[endpoint]).map((line, i) => (
-                  <span key={i}>
+                  <ResponseLine key={i} index={i}>
                     {line.map((token, j) => (
                       <span key={j} className={TOKEN_CLASS[token.kind]}>
                         {token.text}
                       </span>
                     ))}
-                  </span>
+                  </ResponseLine>
                 ))}
               </div>
             </TabsContent>
           ))}
-        </Tabs>
+        </ApiPanelTabs>
       </div>
 
       <p className="mt-3 text-sm text-pretty text-muted-foreground">
