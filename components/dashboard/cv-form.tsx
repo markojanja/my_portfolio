@@ -46,7 +46,10 @@ export function CvForm({ cv }: CvFormProps) {
     }
 
     const result = await updateCv(prevState, formData);
-    if (result?.success) formRef.current?.reset();
+    if (result?.success) {
+      uploadedRef.current = null;
+      formRef.current?.reset();
+    }
     return result;
   }
 
@@ -120,7 +123,7 @@ export function CvForm({ cv }: CvFormProps) {
           {pending ? "Uploading…" : cv ? "Replace CV" : "Upload CV"}
         </Button>
         <p aria-live="polite" className="text-sm text-muted-foreground">
-          {state?.success && !pending ? "Saved" : ""}
+          {state?.success && !pending && cv ? "Saved" : ""}
         </p>
         <FieldError>{state?.formError}</FieldError>
       </div>

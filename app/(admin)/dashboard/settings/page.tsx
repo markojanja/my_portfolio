@@ -6,6 +6,8 @@ import {
 } from "@/lib/admin/queries/settings";
 import { PasswordForm } from "@/components/dashboard/password-form";
 import { CvForm } from "@/components/dashboard/cv-form";
+import { DeleteCv } from "@/components/dashboard/cv-delete";
+import { removeCv } from "./actions";
 
 export default function SettingsPage() {
   return (
@@ -93,5 +95,10 @@ async function AvailabilitySection() {
 
 async function CvSection() {
   const cv = await getCvForEdit();
-  return <CvForm cv={cv} />;
+  return (
+    <div className="grid gap-6">
+      <CvForm cv={cv} />
+      {cv ? <DeleteCv action={removeCv} /> : null}
+    </div>
+  );
 }

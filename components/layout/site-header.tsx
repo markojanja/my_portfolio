@@ -41,7 +41,9 @@ export async function SiteHeader() {
                 className={buttonVariants({ size: "pill-sm" })}
               >
                 <FileText aria-hidden="true" className="size-4.5" />
-                CV
+                <span>
+                  <span className="max-md:sr-only">View my </span>CV
+                </span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>

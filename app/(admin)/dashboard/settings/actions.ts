@@ -12,6 +12,7 @@ import { APIError } from "better-auth/api";
 import { redirect } from "next/navigation";
 import { deleteCv } from "@/lib/cloudinary";
 import { after } from "next/server";
+import { Prisma } from "@/lib/generated/prisma/client";
 
 export type SettingsFormState =
   | {
@@ -84,6 +85,27 @@ export async function updateCv(
   updateTag("cv");
   refresh();
   return { success: true };
+}
+
+export async function removeCv(): Promise<void> {
+  await requireSession();
+
+  try {
+    const { url } = await prisma.cv.delete({
+      where: { id: "main" },
+      select: { url: true },
+    });
+    after(() => deleteCv(url));
+  } catch (error) {
+    const alreadyDeleted =
+      error instanceof Prisma.PrismaClientKnownRequestError &&
+      error.code === "P2025";
+    if (!alreadyDeleted) throw error;
+    console.warn("removeCv: there was no CV to delete");
+  }
+
+  updateTag("cv");
+  refresh();
 }
 
 export async function changePassword(
