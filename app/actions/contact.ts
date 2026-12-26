@@ -2,6 +2,7 @@
 import { messageSchema } from "@/lib/validation/contact";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { isRateLimited } from "@/lib/rate-limit";
 
 export type ContactState =
   | {
@@ -34,6 +35,14 @@ export async function sendMessage(
 
   if (!res.success)
     return { errors: z.flattenError(res.error).fieldErrors, values };
+
+  if (await isRateLimited("contact")) {
+    return {
+      formError:
+        "You've sent several messages in a row. Try again in a few minutes, or message me on LinkedIn.",
+      values,
+    };
+  }
 
   try {
     const { name, email, message } = res.data;

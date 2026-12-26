@@ -3,6 +3,7 @@
 import { APIError } from "better-auth/api";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
+import { isRateLimited } from "@/lib/rate-limit";
 
 export type SignInState = { error: string } | undefined;
 
@@ -12,6 +13,11 @@ export async function signIn(
 ): Promise<SignInState> {
   const email = formData.get("email");
   const password = formData.get("password");
+  if (await isRateLimited("login")) {
+    return {
+      error: "Too many sign-in attempts. Try again in a few minutes.",
+    };
+  }
   if (
     typeof email !== "string" ||
     typeof password !== "string" ||
