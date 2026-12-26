@@ -5,6 +5,7 @@ import { SkillIcon } from "@/components/icons/skill-icon";
 import { Badge } from "@/components/ui/badge";
 import type { ProjectCardWithSkills } from "@/lib/queries/projects";
 import { formatMonthYear } from "@/lib/format-date";
+import { TiltOnScroll } from "./tilt-on-scroll";
 
 export function ProjectCard({ project }: { project: ProjectCardWithSkills }) {
   return (
@@ -80,7 +81,7 @@ export function ProjectCard({ project }: { project: ProjectCardWithSkills }) {
       </div>
 
       {/* Browser frame: the screenshot, or a drawn placeholder without one */}
-      <div className="min-w-0">
+      <TiltOnScroll>
         <div className="flex aspect-16/10.5 flex-col overflow-hidden rounded-3xl border border-border bg-card">
           <div
             aria-hidden="true"
@@ -124,7 +125,7 @@ export function ProjectCard({ project }: { project: ProjectCardWithSkills }) {
             </div>
           )}
         </div>
-      </div>
+      </TiltOnScroll>
     </article>
   );
 }
