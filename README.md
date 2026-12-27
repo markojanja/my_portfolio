@@ -1,23 +1,28 @@
 # my_portfolio
 
-My portfolio site. I'm Marko Janjic, a full-stack developer in Belgrade. The site shows my projects, the tools I use, and a contact form.
+My portfolio site. I'm Marko Janjic, a full-stack developer in Belgrade. The site shows my projects and the tools I use, and it has a contact form. I manage the content from a private dashboard.
 
-Live site: [mjanjic.com](https://mjanjic.com)
+Live site: [www.mjanjic.com](https://www.mjanjic.com)
 
-## Status
+## What it does
 
-The public site is built: the hero with a mock API client panel, the project list, the about section, and the contact form.
+The public site is one page: a hero with a mock API client panel, the projects, an about section and the contact form. Projects, skills and my availability come from PostgreSQL and are cached. Saving a change in the dashboard refreshes that cache. The `/cv` route opens my current CV.
 
-The contact form sends its data to a Server Action. The action validates it with zod and saves the message to PostgreSQL (hosted on Neon) through Prisma.
+The contact form submits to a Server Action, which:
 
-Planned next:
+1. validates the input with zod
+2. checks a rate limit in Upstash Redis
+3. saves the message to the database
+4. emails me through Resend after the response has been sent, so a failed email doesn't affect the visitor
 
-- Better Auth for logging in
-- An admin dashboard for reading messages and editing projects
-- Resend for email
-- Contentful for images and the CV
+The dashboard is behind a login, and sign-up is disabled. From there I can:
 
-Project data still lives in `lib/projects.ts` and the skill list in `lib/skills.ts`.
+- read contact messages and mark them as answered
+- add, edit and delete projects and skills
+- upload project screenshots and my CV to Cloudinary
+- change my availability and password
+
+Every dashboard query, and every action that changes data, checks the session in the database. Sign-in attempts are rate limited, and the public Better Auth sign-in endpoint is turned off so it can't be used to skip that limit.
 
 ## Stack
 
@@ -26,8 +31,13 @@ Project data still lives in `lib/projects.ts` and the skill list in `lib/skills.
 - Tailwind CSS 4
 - shadcn/ui components built on Base UI
 - next-themes for light and dark mode
+- Motion for animations
 - zod for form validation
 - PostgreSQL on Neon, with Prisma 7 and the Neon driver adapter
+- Better Auth for the dashboard login
+- Upstash Redis for rate limiting
+- Cloudinary for screenshots and the CV
+- Resend for contact form emails
 - lucide-react and react-icons for icons
 - Bricolage Grotesque and IBM Plex Mono, loaded with `next/font`
 
@@ -43,12 +53,34 @@ npm install
 
 `npm install` also runs `prisma generate`, which writes the Prisma client to `lib/generated/prisma`.
 
-Create a `.env` file in the project root with two PostgreSQL connection strings:
+Create a `.env` file in the project root:
 
 ```bash
+# PostgreSQL
 DATABASE_URL='postgresql://...'         # direct connection, used by the Prisma CLI
 DATABASE_URL_POOLED='postgresql://...'  # pooled connection, used by the app
+
+# Better Auth
+BETTER_AUTH_SECRET=''
+BETTER_AUTH_URL='http://localhost:3000'
+
+# Cloudinary
+CLOUDINARY_CLOUD_NAME=''
+CLOUDINARY_API_KEY=''
+CLOUDINARY_API_SECRET=''
+CLOUDINARY_FOLDER=''                    # uploads go into this folder
+
+# Upstash Redis
+UPSTASH_REDIS_REST_URL=''
+UPSTASH_REDIS_REST_TOKEN=''
+
+# Resend
+RESEND_API_KEY=''
+CONTACT_EMAIL_TO=''                     # where contact messages are sent
+CONTACT_EMAIL_FROM=''                   # e.g. "Portfolio <onboarding@resend.dev>"
 ```
+
+If the Resend variables are missing, messages are still saved and the email is skipped.
 
 Apply the migrations and start the dev server:
 
@@ -59,7 +91,7 @@ npm run dev
 
 Then open [http://localhost:3000](http://localhost:3000).
 
-The CV download links point to `public/Marko-Janjic-CV.pdf`, which isn't in the repo yet. [TODO: update once the CV is served from Contentful.]
+A new database is empty, so the site has no projects or skills until you add them. The script that creates the dashboard user (`npm run create-admin`) isn't in the repo.
 
 ## Scripts
 
@@ -74,19 +106,28 @@ The CV download links point to `public/Marko-Janjic-CV.pdf`, which isn't in the 
 
 ```
 app/
-  (public)/          public pages, with the shared header and footer layout
-  actions/           Server Actions (contact form)
-prisma/
-  schema.prisma      database models
-  migrations/        SQL migration history
+  (public)/          public page, with the shared header and footer layout
+  (auth)/login/      sign-in page
+  (admin)/dashboard/ messages, projects, skills and settings
+  actions/           contact form Server Action
+  api/auth/          Better Auth route handler
+  cv/                redirects to the current CV
 components/
-  sections/          page sections: hero, projects, about, contact
-  layout/            header, footer, theme toggle
+  sections/          page sections and their animations
+  dashboard/         dashboard components
+  layout/            header, footer, mobile menu, theme toggle
+  providers/         theme and motion providers
   ui/                shadcn/ui components
   icons/             skill icon lookup
 lib/
-  prisma.ts          shared Prisma client
-  projects.ts        project data (until it moves to the database)
-  skills.ts          skills and their categories
+  queries/           cached queries for the public site
+  admin/queries/     uncached queries for the dashboard
   validation/        zod schemas
+  auth.ts            Better Auth config
+  email.ts           contact form notification
+  rate-limit.ts      sign-in and contact form limits
+prisma/
+  schema.prisma      database models
+  migrations/        SQL migration history
+proxy.ts             redirects for /dashboard and /login
 ```
