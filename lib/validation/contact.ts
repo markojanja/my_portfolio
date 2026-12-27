@@ -22,3 +22,5 @@ export const messageSchema = z.object({
     .min(10, "Your message needs at least 10 characters.")
     .max(5000, "Your message can be up to 5,000 characters."),
 });
+
+export type MessageInput = z.infer<typeof messageSchema>;

@@ -1,8 +1,10 @@
 "use server";
-import { messageSchema } from "@/lib/validation/contact";
+import { after } from "next/server";
 import { z } from "zod";
+import { notifyNewMessage } from "@/lib/email";
 import { prisma } from "@/lib/prisma";
 import { isRateLimited } from "@/lib/rate-limit";
+import { messageSchema } from "@/lib/validation/contact";
 
 export type ContactState =
   | {
@@ -47,7 +49,6 @@ export async function sendMessage(
   try {
     const { name, email, message } = res.data;
     await prisma.message.create({ data: { name, email, body: message } });
-    return { success: true };
   } catch (error) {
     console.error("sendError: could not save the message", error);
     return {
@@ -56,4 +57,8 @@ export async function sendMessage(
       values,
     };
   }
+
+  after(() => notifyNewMessage(res.data));
+
+  return { success: true };
 }
